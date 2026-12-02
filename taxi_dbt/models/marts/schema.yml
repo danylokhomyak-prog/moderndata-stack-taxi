@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: dim_passengers
+    columns:
+      - name: passenger_id
+        tests: [unique, not_null]
+      - name: email
+        tests: [not_null]
+  - name: dim_drivers
+    columns:
+      - name: driver_id
+        tests: [unique, not_null]
+  - name: dim_vehicles
+    columns:
+      - name: vehicle_id
+        tests: [unique, not_null]
+  - name: fct_rides
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]
+      - name: passenger_id
+        tests:
+          - relationships:
+              to: ref('dim_passengers')
+              field: passenger_id
+      - name: vehicle_id
+        tests:
+          - relationships:
+              to: ref('dim_vehicles')
+              field: vehicle_id
+  - name: fct_driver_ratings
+    columns:
+      - name: rating_id
+        tests: [unique, not_null]

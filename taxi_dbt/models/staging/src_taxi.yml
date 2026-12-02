@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw_taxi
+    schema: raw
+    tables:
+      - name: passengers
+      - name: drivers
+      - name: vehicles
+      - name: rides
+      - name: driver_ratings

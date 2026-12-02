@@ -2,3 +2,6 @@ venv/
 __pycache__/
 *.pyc
 .env
+taxi_dbt/target/
+taxi_dbt/logs/
+taxi_dbt/dbt_packages/

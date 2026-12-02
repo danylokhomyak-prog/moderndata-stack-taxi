@@ -56,3 +56,45 @@ docker exec -it dwh_postgres psql -U admin -d taxi_dwh \
 ## Стек
 
 Python 3.9+, Pandas, Faker, SQLAlchemy, PostgreSQL 15, Docker.
+
+## ЛР №2: Analytics Engineering та dbt (схема «Зірка»)
+
+Етап **Transform**: dbt перетворює «сирі» дані зі схеми `raw` на чисті таблиці у схемі `analytics`.
+
+### Структура dbt-проєкту `taxi_dbt/`
+
+```
+taxi_dbt/
+├── dbt_project.yml        # конфігурація проєкту
+├── profiles.yml           # підключення до taxi_dwh
+└── models/
+    ├── staging/           # очищення (views)
+    │   ├── src_taxi.yml   # опис джерел raw.*
+    │   ├── stg_passengers.sql   # дедублікація, coalesce email
+    │   ├── stg_drivers.sql
+    │   ├── stg_vehicles.sql     # перевірка року випуску
+    │   ├── stg_rides.sql        # fare >= 0
+    │   └── stg_driver_ratings.sql
+    └── marts/             # схема «Зірка» (tables)
+        ├── dim_passengers.sql
+        ├── dim_drivers.sql
+        ├── dim_vehicles.sql
+        ├── fct_rides.sql          # факт + fare_per_km
+        ├── fct_driver_ratings.sql
+        └── schema.yml             # dbt-тести
+```
+
+### Схема «Зірка»
+
+Факти: `fct_rides`, `fct_driver_ratings`. Виміри: `dim_passengers`, `dim_drivers`, `dim_vehicles`.
+
+### Запуск
+
+```bash
+pip install dbt-postgres
+cd taxi_dbt
+export DBT_PROFILES_DIR=.
+dbt debug
+dbt run
+dbt test
+```
