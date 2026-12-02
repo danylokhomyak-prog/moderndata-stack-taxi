@@ -29,7 +29,7 @@ Python (Faker + Pandas)  ──►  SQLAlchemy  ──►  PostgreSQL 15 (Docker
 ## Запуск
 
 ```bash
-git clone https://github.com/<your-username>/moderndata-stack-taxi.git
+git clone https://github.com/<danylokhomyak-prog>/moderndata-stack-taxi.git
 cd moderndata-stack-taxi
 
 python -m venv venv
