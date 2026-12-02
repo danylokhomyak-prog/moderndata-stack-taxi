@@ -5,3 +5,9 @@ __pycache__/
 taxi_dbt/target/
 taxi_dbt/logs/
 taxi_dbt/dbt_packages/
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/logs/
+airflow/webserver_config.py
+airflow/simple_auth_manager_passwords.json.generated
+airflow/airflow.db*

@@ -98,3 +98,23 @@ dbt debug
 dbt run
 dbt test
 ```
+
+## ЛР №3: Оркестрація в Apache Airflow та Data Quality Gates
+
+DAG `taxi_elt_pipeline` (`airflow/dags/taxi_pipeline.py`) об'єднює ЛР №1 та ЛР №2 в єдиний автоматизований конвеєр:
+
+1. `extract_and_load_raw_data` (PythonOperator) — генерація та завантаження сирих даних у схему `raw`;
+2. `dbt_run_transformations` (BashOperator) — `dbt run`, побудова staging-views і схеми «Зірка»;
+3. `dbt_test_task` (BashOperator) — `dbt test`, перевірка якості даних (Data Quality Gate).
+
+Порядок виконання: `extract_load_task >> dbt_run_task >> dbt_test_task`. Розклад: `@daily`.
+
+![Airflow Graph](airflow_graph.png)
+
+### Запуск
+
+```bash
+pip install apache-airflow
+export AIRFLOW_HOME=$(pwd)/airflow
+airflow standalone   # UI: http://localhost:8080
+```
