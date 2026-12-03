@@ -118,3 +118,44 @@ pip install apache-airflow
 export AIRFLOW_HOME=$(pwd)/airflow
 airflow standalone   # UI: http://localhost:8080
 ```
+
+## Результати проєкту
+
+### Технології
+
+- **Python** (Faker, Pandas, SQLAlchemy) — генерація та завантаження даних
+- **Docker** — PostgreSQL 15 і Metabase в контейнерах
+- **PostgreSQL** — сховище даних (шари raw та analytics)
+- **dbt** — трансформації, схема «Зірка», тести та документація
+- **Apache Airflow** — оркестрація конвеєра
+- **Metabase** — BI-дашборди
+
+### Архітектура
+
+Python (Faker) → raw (PostgreSQL) → dbt (staging → marts) → Metabase. Весь конвеєр оркеструється Airflow DAG-ом.
+
+### BI: Metabase
+
+Динаміка поїздок за місяцями:
+
+![Динаміка поїздок](images/metabase_rides_dynamics.png)
+
+Топ-5 пасажирів за кількістю поїздок (join fct_rides та dim_passengers):
+
+![Топ-5 пасажирів](images/metabase_top5_passengers.png)
+
+### Data Lineage (dbt docs)
+
+Шлях даних від сирих таблиць raw_taxi через staging до вітрин dim_* та fct_*:
+
+![Data Lineage](images/dbt_lineage.png)
+
+### Запуск Metabase та документації
+
+~~~bash
+docker-compose up -d            # Metabase: http://localhost:3000
+cd taxi_dbt
+export DBT_PROFILES_DIR=.
+dbt docs generate
+dbt docs serve --port 8081      # http://localhost:8081
+~~~

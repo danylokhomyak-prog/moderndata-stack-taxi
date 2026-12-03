@@ -2,34 +2,87 @@ version: 2
 
 models:
   - name: dim_passengers
+    description: "Вимір пасажирів: очищені дані без дублікатів, з обробленими пустими email."
     columns:
       - name: passenger_id
+        description: "Унікальний ідентифікатор пасажира"
         tests: [unique, not_null]
+      - name: full_name
+        description: "Повне ім'я пасажира"
       - name: email
+        description: "Email пасажира (пусті значення замінено на unknown@example.com)"
         tests: [not_null]
+      - name: phone
+        description: "Номер телефону"
+      - name: city
+        description: "Місто пасажира"
+      - name: registration_date
+        description: "Дата реєстрації в сервісі"
+
   - name: dim_drivers
+    description: "Вимір водіїв таксі-сервісу."
     columns:
       - name: driver_id
+        description: "Унікальний ідентифікатор водія"
         tests: [unique, not_null]
+      - name: full_name
+        description: "Повне ім'я водія"
+      - name: license_number
+        description: "Номер водійського посвідчення"
+      - name: hire_date
+        description: "Дата прийняття на роботу"
+      - name: is_active
+        description: "Ознака, що водій наразі працює"
+
   - name: dim_vehicles
+    description: "Вимір автомобілів (лише з коректним роком випуску)."
     columns:
       - name: vehicle_id
+        description: "Унікальний ідентифікатор автомобіля"
         tests: [unique, not_null]
+      - name: driver_id
+        description: "Водій, закріплений за автомобілем"
+      - name: brand
+        description: "Марка автомобіля"
+      - name: model
+        description: "Модель автомобіля"
+      - name: car_class
+        description: "Клас авто: economy, comfort або business"
+
   - name: fct_rides
+    description: "Таблиця фактів: історія всіх поїздок з прив'язкою до пасажирів і автомобілів."
     columns:
       - name: ride_id
+        description: "Унікальний ідентифікатор поїздки"
         tests: [unique, not_null]
       - name: passenger_id
+        description: "Пасажир, який замовив поїздку"
         tests:
           - relationships:
-              to: ref('dim_passengers')
-              field: passenger_id
+              arguments:
+                to: ref('dim_passengers')
+                field: passenger_id
       - name: vehicle_id
+        description: "Автомобіль, що виконав поїздку"
         tests:
           - relationships:
-              to: ref('dim_vehicles')
-              field: vehicle_id
+              arguments:
+                to: ref('dim_vehicles')
+                field: vehicle_id
+      - name: fare
+        description: "Вартість поїздки (не менша за 0)"
+      - name: fare_per_km
+        description: "Вартість за кілометр: fare / distance_km"
+      - name: created_at
+        description: "Дата й час початку поїздки"
+
   - name: fct_driver_ratings
+    description: "Таблиця фактів: оцінки водіїв (1–5) за завершені поїздки."
     columns:
       - name: rating_id
+        description: "Унікальний ідентифікатор оцінки"
         tests: [unique, not_null]
+      - name: rating
+        description: "Оцінка від 1 до 5"
+      - name: comment
+        description: "Коментар пасажира (пусті замінено на 'No comment')"
